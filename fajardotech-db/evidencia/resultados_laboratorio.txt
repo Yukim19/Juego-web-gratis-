@@ -1,0 +1,278 @@
+
+======================================================================
+ACTIVIDAD 1 - Crear tablas
+======================================================================
+CREATE EXTENSION
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE TABLE
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+CREATE INDEX
+
+             List of relations
+ Schema |     Name      | Type  |  Owner   
+--------+---------------+-------+----------
+ public | auditoria     | table | postgres
+ public | departamentos | table | postgres
+ public | empleados     | table | postgres
+ public | equipos       | table | postgres
+ public | usuarios      | table | postgres
+(5 rows)
+
+
+
+======================================================================
+RETO 1 - Datos de prueba + JOIN
+======================================================================
+INSERT 0 3
+INSERT 0 5
+INSERT 0 5
+
+   empleado   |   departamento   |                  equipos                  
+--------------+------------------+-------------------------------------------
+ Ana Rivera   | Tecnología       | Laptop (SN-LT-0001), Monitor (SN-MN-0002)
+ Luis Ortiz   | Tecnología       | Laptop (SN-LT-0003)
+ María Colón  | Recursos Humanos | Laptop (SN-LT-0004)
+ Carlos Vega  | Finanzas         | — sin equipos —
+ Sofía Torres | Finanzas         | Tablet (SN-TB-0005)
+(5 rows)
+
+
+
+======================================================================
+ACTIVIDAD 2 - RBAC (roles y permisos) + auditoría
+======================================================================
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+GRANT ROLE
+REVOKE
+REVOKE
+REVOKE
+REVOKE
+ALTER DEFAULT PRIVILEGES
+ALTER DEFAULT PRIVILEGES
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+GRANT
+REVOKE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+CREATE ROLE
+
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE FUNCTION
+CREATE FUNCTION
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+CREATE TRIGGER
+GRANT
+GRANT
+
+    grantee    |  table_name   |            permisos            
+---------------+---------------+--------------------------------
+ administrador | auditoria     | SELECT
+ administrador | departamentos | DELETE, INSERT, SELECT, UPDATE
+ analista      | departamentos | INSERT, SELECT, UPDATE
+ consulta      | departamentos | SELECT
+ administrador | empleados     | DELETE, INSERT, SELECT, UPDATE
+ analista      | empleados     | INSERT, SELECT, UPDATE
+ consulta      | empleados     | SELECT
+ administrador | equipos       | DELETE, INSERT, SELECT, UPDATE
+ analista      | equipos       | INSERT, SELECT, UPDATE
+ consulta      | equipos       | SELECT
+ administrador | usuarios      | INSERT
+ app_auth      | usuarios      | INSERT, SELECT, UPDATE
+(12 rows)
+
+
+
+======================================================================
+RETO 2 - Pruebas de permisos con cuentas reales
+======================================================================
+  >> consulta_maria intentó eliminar un empleado: ERROR:  permission denied for table empleados
+  Prueba               | admin_ana | analista_luis | consulta_maria
+  SELECT empleados     | PERMITIDO | PERMITIDO     | PERMITIDO     
+  INSERT departamento  | PERMITIDO | PERMITIDO     | DENEGADO      
+  UPDATE empleado      | PERMITIDO | PERMITIDO     | DENEGADO      
+  DELETE equipo        | PERMITIDO | DENEGADO      | DENEGADO      
+  DELETE empleado (1)  | PERMITIDO | DENEGADO      | DENEGADO      
+  SELECT password_hash | DENEGADO  | DENEGADO      | DENEGADO      
+  SELECT Auditoria     | PERMITIDO | DENEGADO      | DENEGADO      
+  UPDATE Auditoria     | DENEGADO  | DENEGADO      | DENEGADO      
+  DELETE Auditoria     | DENEGADO  | DENEGADO      | DENEGADO      
+  (Cada prueba se ejecuta y se revierte con ROLLBACK para no alterar los datos.)
+  Integridad referencial: admin_ana borrar empleado 1 (tiene equipos) -> DENEGADO: ERROR:  update or delete on table "empleados" violates foreign key constraint "equipos_id_empleado_fkey" on table "equipos"
+  Integridad referencial: admin_ana borrar depto 1 (tiene empleados)  -> DENEGADO: ERROR:  update or delete on table "departamentos" violates foreign key constraint "empleados_id_departamento_fkey" on table "empleados"
+
+======================================================================
+ACTIVIDAD 3 / RETO 3 - Contraseñas con Argon2id
+======================================================================
+Hash 1: $argon2id$v=19$m=65536,t=3,p=4$2M5I9Ak+Gys4dZQAqVjRig$HAg5lN1DXsrXGIY665iAyX7vahF4z9HnZn98ZlpJqaM
+Hash 2: $argon2id$v=19$m=65536,t=3,p=4$r4DdRWiWI24bwCD8aakKgQ$gDZgzExjakRq9mzJqrdNkyyxw1mRi7SFhHlmz1e3I7A
+¿Iguales? -> False (la sal aleatoria hace que cada hash sea distinto)
+Verificar correcta  : True
+Verificar incorrecta: rechazada (VerifyMismatchError)
+
+Política de contraseña rechazó '123456': Contraseña débil: mínimo 12 caracteres, mayúsculas, minúsculas y números
+Contenido de la columna password_hash (nunca texto plano):
+  username   |                          password_hash                          
+-------------+-----------------------------------------------------------------
+ ana.rivera  | $argon2id$v=19$m=65536,t=3,p=4$aPiJtn3aLTbj3kMwT9VOrA$3Uzo6l...
+ luis.ortiz  | $argon2id$v=19$m=65536,t=3,p=4$mqH2DBAKeP11g94NscQsrA$rmSRFH...
+ maria.colon | $argon2id$v=19$m=65536,t=3,p=4$9JkgK6qCMZEI0RjwzNhkqw$qVikMF...
+(3 rows)
+
+
+
+======================================================================
+ACTIVIDAD 4 / RETO 4 - Auditoría (incluye intentos fallidos)
+======================================================================
+  ana.rivera, clave correcta   -> (True, 'OK')
+  ana.rivera, clave incorrecta -> (False, 'Credenciales inválidas')
+  usuario INEXISTENTE 'hacker' -> (False, 'Credenciales inválidas')
+  luis.ortiz tras 5 fallos y clave CORRECTA -> (False, 'Credenciales inválidas')  (cuenta bloqueada 15 min)
+ id | uid |  intento   |         accion          | resultado |    origen    |        motivo         
+----+-----+------------+-------------------------+-----------+--------------+-----------------------
+ 11 |   1 | ana.rivera | INICIO_SESION_EXITOSO   | EXITO     | 10.0.0.5     | 
+ 13 |   1 | ana.rivera | INICIO_SESION_FALLIDO   | FALLO     | 203.0.113.9  | contrasena_incorrecta
+ 14 |     | hacker     | INICIO_SESION_FALLIDO   | FALLO     | 198.51.100.7 | usuario_inexistente
+ 16 |   2 | luis.ortiz | INICIO_SESION_FALLIDO   | FALLO     | 198.51.100.7 | contrasena_incorrecta
+ 18 |   2 | luis.ortiz | INICIO_SESION_FALLIDO   | FALLO     | 198.51.100.7 | contrasena_incorrecta
+ 20 |   2 | luis.ortiz | INICIO_SESION_FALLIDO   | FALLO     | 198.51.100.7 | contrasena_incorrecta
+ 22 |   2 | luis.ortiz | INICIO_SESION_FALLIDO   | FALLO     | 198.51.100.7 | contrasena_incorrecta
+ 24 |   2 | luis.ortiz | INICIO_SESION_FALLIDO   | FALLO     | 198.51.100.7 | contrasena_incorrecta
+ 25 |   2 | luis.ortiz | INICIO_SESION_RECHAZADO | FALLO     | 127.0.0.1    | bloqueado
+(9 rows)
+
+
+Prueba de inmutabilidad (como administrador de la BD y como admin_ana):
+  admin_ana: UPDATE Auditoria SET resultado='EXITO' WHERE  -> DENEGADO: ERROR:  permission denied for table auditoria
+  admin_ana: DELETE FROM Auditoria                         -> DENEGADO: ERROR:  permission denied for table auditoria
+  admin_ana: TRUNCATE Auditoria                            -> DENEGADO: ERROR:  permission denied for table auditoria
+  postgres (superusuario) UPDATE -> ERROR:  La tabla Auditoria es de solo-inserción (UPDATE bloqueado)
+Verificación de cadena de hashes (vacía = sin manipulación):
+ id_auditoria | problema 
+--------------+----------
+(0 rows)
+
+
+Simulación de atacante con acceso a disco que desactiva el trigger y altera un registro:
+  ALTER TABLE | UPDATE 1 | ALTER TABLE | 
+ id_auditoria |      problema      
+--------------+--------------------
+           13 | contenido alterado
+(1 row)
+
+
+  -> La cadena detecta el registro 13 alterado (un FALLO convertido en EXITO) (evidencia forense).
+Auditoría de cambios de datos (triggers):
+ id |  db_usuario   |      accion      |             antes              |             despues             
+----+---------------+------------------+--------------------------------+---------------------------------
+ 26 | analista_luis | UPDATE empleados | ana.rivera@fajardotech.example | ana.rivera2@fajardotech.example
+(1 row)
+
+
+
+======================================================================
+ACTIVIDAD 5 / RETO 5 - SQL Injection (código vulnerable vs. parametrizado)
+======================================================================
+
+Entrada: 'ana.rivera'
+  VULNERABLE -> SQL: SELECT username, rol FROM Usuarios WHERE username = 'ana.rivera'
+               filas devueltas: 1 
+  SEGURA     -> SQL enviado: SELECT username, rol FROM Usuarios WHERE username = 'ana.rivera'
+               filas devueltas: 1
+
+Entrada: "' OR '1'='1"
+  VULNERABLE -> SQL: SELECT username, rol FROM Usuarios WHERE username = '' OR '1'='1'
+               filas devueltas: 3 [('maria.colon', 'consulta'), ('ana.rivera', 'admin'), ('luis.ortiz', 'analista')]
+  SEGURA     -> SQL enviado: SELECT username, rol FROM Usuarios WHERE username = ''' OR ''1''=''1'
+               filas devueltas: 0
+
+Entrada: "x' UNION SELECT username, password_hash FROM Usuarios --"
+  VULNERABLE -> SQL: SELECT username, rol FROM Usuarios WHERE username = 'x' UNION SELECT username, password_hash FROM Usuarios --'
+               filas devueltas: 3 [('ana.rivera', '$argon2id$v=19$m=65536,t=3,p=4$aPiJtn3aLTbj3kMwT9VOrA$3Uzo6l98MURXet2B7UOXevic14SDQNEK/0NHdNdhV9I'), ('maria.colon', '$argon2id$v=19$m=65536,t=3,p=4$9JkgK6qCMZEI0RjwzNhkqw$qVikMF14UoCPXwYzxT6Myzq7tHGZXqC6mjKRPCR6a6Q'), ('luis.ortiz', '$argon2id$v=19$m=65536,t=3,p=4$mqH2DBAKeP11g94NscQsrA$rmSRFHFxB4TZkxVQc/InhVWRYmvBJl2ic9u8aDmPjUY')]
+  SEGURA     -> SQL enviado: SELECT username, rol FROM Usuarios WHERE username = 'x'' UNION SELECT username, password_hash FROM Usuarios --'
+               filas devueltas: 0
+
+Entrada: "O'Brien"
+  VULNERABLE -> ERROR de sintaxis (el usuario rompió la consulta): ERROR:  syntax error at or near "Brien"
+  SEGURA     -> SQL enviado: SELECT username, rol FROM Usuarios WHERE username = 'O''Brien'
+               filas devueltas: 0
+
+Entrada destructiva en consulta vulnerable (dentro de una transacción que se revierte):
+  Tras inyectar '; DROP TABLE Equipos; --  -> to_regclass('equipos') = None  (¡la tabla desapareció!)
+  Tras ROLLBACK de laboratorio             -> to_regclass('equipos') = equipos
+Defensa en profundidad: aun con inyección, 'consulta_maria' no puede borrar nada:
+  -> DENEGADO: ERROR:  must be owner of table equipos
+
+======================================================================
+ACTIVIDAD 6 / RETO 6 - Respaldo cifrado y restauración
+======================================================================
+pg_dump (usuario_respaldo, solo lectura): código 0   tamaño=38147 bytes
+Cifrado AES-256 -> fajardotech.backup.enc (38176 bytes), SHA-256 original: 6bf0b24e8cd221f2eef3d533015ba605...
+Prueba de restauración: descifrar -> verificar hash -> pg_restore en BD de prueba
+  Integridad del respaldo: SHA-256 coincide ✔
+  pg_restore código 0 
+Conteos en fajardotech:
+       t       | count 
+---------------+-------
+ departamentos |     3
+ empleados     |     5
+ equipos       |     5
+ usuarios      |     3
+ auditoria     |    20
+(5 rows)
+
+
+Conteos en fajardotech_restore:
+       t       | count 
+---------------+-------
+ departamentos |     3
+ empleados     |     5
+ equipos       |     5
+ usuarios      |     3
+ auditoria     |    20
+(5 rows)
+
+
+MD5 de contenido Empleados  original=2aa36288b24544160862a7f20f300bec  restaurada=2aa36288b24544160862a7f20f300bec  -> IGUALES ✔
+Cadena de auditoría en la BD restaurada (se espera 1 problema: el registro 13 que alteramos a propósito):
+ id_auditoria |      problema      
+--------------+--------------------
+           13 | contenido alterado
+(1 row)
+
+
+
+======================================================================
+SECCIÓN 6 - Simulación de incidentes (respuestas)
+======================================================================
+  1. Empleado intenta eliminar registros con cuenta de consulta
+     -> Control de acceso RBAC
+  2. Atacante inyecta SQL por el formulario de búsqueda
+     -> Consultas parametrizadas
+  3. Se filtra la tabla Usuarios con hashes
+     -> Utilizar Argon2id con sal aleatoria
+  4. Un administrador modifica registros críticos; hay que investigar
+     -> Revisar auditorías protegidas
