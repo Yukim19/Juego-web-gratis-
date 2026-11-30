@@ -40,6 +40,15 @@ def ventana(contenido, titulo):
     return img
 
 
+PROMPTS = ("Seleccione una opción", "Opción:", "Nombre completo", "Teléfono:", "Correo electrónico", "Número de",
+           "Nuevo nombre", "Nuevo teléfono", "Nuevo correo", "Texto a buscar", "¿Eliminar", "Tipo (", "Precio por noche",
+           "Fecha de", "Números separados", "¿Guardar", "Habitaciones disponibles")
+
+
+def es_prompt(s):
+    return s.startswith(PROMPTS) and not s.startswith("Habitaciones disponibles")
+
+
 def color_linea(l):
     s = l.strip()
     if s.startswith("$"):
@@ -52,7 +61,7 @@ def color_linea(l):
         return CYAN
     if s.isupper() and len(s) > 6 or s.startswith("REPORTE") or s.startswith("OCUPACI"):
         return CYAN
-    if "Seleccione una opción:" in l or l.startswith("Opción:") or re.match(r"^[A-ZÁÉÍÓÚa-záéíóúñ ¿?()/.0-9,\-]+: ", l):
+    if es_prompt(s):
         return None  # se resuelve con prompt
     return FG
 
@@ -74,9 +83,9 @@ def render_terminal(lineas, titulo, destino):
     for l in lineas:
         s = l.rstrip("\n")
         # prompt de entrada: "Texto: valor"  -> el valor (lo escrito por el usuario) en amarillo
-        m = re.match(r"^(.*?(?:: |opción: |Opción: ))(\S.*)?$", s)
+        m = re.match(r"^(.*?(?:: ))(\S.*)?$", s)
         col = color_linea(s)
-        if col is None and m and m.group(2) is not None and (s.endswith(m.group(2))):
+        if col is None and m and m.group(2) is not None and es_prompt(s):
             pref, val = m.group(1), m.group(2)
             d.text((pad, y), pref, font=f, fill=FG)
             d.text((pad + f.getlength(pref), y), val, font=fb, fill=AMAR)
@@ -117,7 +126,7 @@ def colapsar_menus(lineas):
             if j < len(lineas) and re.match(r"^(Seleccione una opción|Opción): ", lineas[j]) and j - i <= 16:
                 bloque = tuple(lineas[i:j])
                 if bloque in vistos:
-                    res.append("  ⋮  (se vuelve a mostrar el mismo menú)")
+                    res.append("  [···] se vuelve a mostrar el mismo menú")
                 else:
                     vistos.add(bloque)
                     res.extend(bloque)
