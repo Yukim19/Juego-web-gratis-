@@ -1,0 +1,155 @@
+No hay datos previos: se crea el inventario inicial de habitaciones.
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 1
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 1
+Nombre completo: María Rivera Soto
+Teléfono: 787-555-1234
+Correo electrónico: maria@correo.com
+✔ Cliente registrado: Cliente #1 | María Rivera Soto | Tel: 787-555-1234 | Email: maria@correo.com
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 1
+Nombre completo: Carlos Vega
+Teléfono: 939-555-0188
+Correo electrónico: carlos@correo.com
+✔ Cliente registrado: Cliente #2 | Carlos Vega | Tel: 939-555-0188 | Email: carlos@correo.com
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 1
+Nombre completo: Ana Lugo
+Teléfono: 12
+Correo electrónico: ana@correo.com
+✘ Datos inválidos: El teléfono debe tener entre 7 y 15 dígitos.
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 1
+Nombre completo: Pedro Temporal
+Teléfono: 787-555-0000
+Correo electrónico: pedro@correo.com
+✔ Cliente registrado: Cliente #3 | Pedro Temporal | Tel: 787-555-0000 | Email: pedro@correo.com
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 3
+Número de cliente: 1
+Cliente #1 | María Rivera Soto | Tel: 787-555-1234 | Email: maria@correo.com
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 3
+Número de cliente: 99
+✘ No existe un cliente con el número 99.
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 4
+Texto a buscar en el nombre: vega
+Cliente #2 | Carlos Vega | Tel: 939-555-0188 | Email: carlos@correo.com
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 2
+Número de cliente: 2
+Actual: Cliente #2 | Carlos Vega | Tel: 939-555-0188 | Email: carlos@correo.com
+Nuevo nombre: Carlos A. Vega
+Nuevo teléfono: 939-555-0199
+Nuevo correo: carlos@correo.com
+✔ Cliente actualizado: Cliente #2 | Carlos A. Vega | Tel: 939-555-0199 | Email: carlos@correo.com
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 5
+Número de cliente a eliminar: 3
+¿Eliminar a Pedro Temporal? (s/n): s
+✔ Cliente eliminado.
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 0
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 8
+¿Guardar los cambios antes de salir? (s/n): s
+✔ Información guardada en datos/
+¡Gracias por usar el sistema! Hasta pronto.

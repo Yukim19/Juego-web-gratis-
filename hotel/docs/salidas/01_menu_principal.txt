@@ -1,0 +1,18 @@
+No hay datos previos: se crea el inventario inicial de habitaciones.
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 8
+¿Guardar los cambios antes de salir? (s/n): n
+¡Gracias por usar el sistema! Hasta pronto.

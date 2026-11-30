@@ -1,0 +1,192 @@
+Datos cargados desde datos/
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 4
+Número de reservación: 1000
+✔ Check-in realizado. Habitación 201 ahora está Ocupada.
+  María Rivera Soto quedó registrado como hospedado.
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 4
+Número de reservación: 1000
+✘ No se puede hacer check-in: la reservación está Activa (hospedado).
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 4
+Número de reservación: 1001
+✘ Aún no es la fecha de entrada (2026-12-01).
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 5
+Número de reservación: 1001
+✘ No se puede hacer check-out: la reservación está Confirmada (primero debe hacer check-in).
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 6
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 5
+OCUPACIÓN ACTUAL: 1 de 9 habitaciones (11.1%)
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 0
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 5
+Número de reservación: 1000
+✔ Check-out realizado. Habitación 201 ahora está Disponible.
+==============================================
+            FACTURA - HOTEL
+==============================================
+Reservación #1000
+Cliente:    María Rivera Soto (#1)
+Habitación: 201 - Deluxe
+Entrada:    2026-11-30
+Salida:     2026-12-04  (4 noches)
+----------------------------------------------
+Habitación (tarifa por temporada)  $   644.00
+Desayuno buffet                    $    15.00
+Spa y masaje                       $    60.00
+Lavandería                         $    10.00
+----------------------------------------------
+Subtotal                           $   729.00
+IVU (11.5%)                        $    83.84
+TOTAL                              $   812.84
+==============================================
+Factura guardada en: datos/facturas/factura_1000.txt
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 6
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 5
+OCUPACIÓN ACTUAL: 0 de 9 habitaciones (0.0%)
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 0
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 8
+¿Guardar los cambios antes de salir? (s/n): s
+✔ Información guardada en datos/
+¡Gracias por usar el sistema! Hasta pronto.

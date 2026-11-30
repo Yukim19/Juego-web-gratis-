@@ -1,0 +1,70 @@
+Datos cargados desde datos/
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: abc
+  Debe escribir un número entero.
+Seleccione una opción: 99
+Opción inválida. Intente de nuevo.
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 1
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 7
+Opción inválida.
+
+--- GESTIÓN DE CLIENTES ---
+1. Registrar cliente
+2. Modificar información
+3. Consultar cliente (por número)
+4. Buscar cliente por nombre
+5. Eliminar cliente
+0. Volver
+Opción: 0
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 8
+¿Guardar los cambios antes de salir? (s/n): n
+¡Gracias por usar el sistema! Hasta pronto.

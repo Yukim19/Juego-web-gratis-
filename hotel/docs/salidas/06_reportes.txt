@@ -1,0 +1,120 @@
+Datos cargados desde datos/
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 6
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 1
+REPORTE DE HABITACIONES
+Habitación Tipo       Estado      Precio
+---------------------------------------------
+101        Estándar   Disponible  $85.00
+102        Estándar   Disponible  $85.00
+103        Estándar   Disponible  $85.00
+201        Deluxe     Disponible  $140.00
+202        Deluxe     Disponible  $140.00
+203        Deluxe     Disponible  $140.00
+301        Suite      Disponible  $250.00
+302        Suite      Disponible  $250.00
+303        Suite      Disponible  $250.00
+Total: 9 habitaciones
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 2
+REPORTE DE CLIENTES
+ID   Nombre                       Teléfono
+----------------------------------------------------
+1    María Rivera Soto            787-555-1234
+2    Carlos A. Vega               939-555-0199
+Total: 2 clientes
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 3
+REPORTE DE RESERVACIONES
+Reserv Cliente                Hab.  Fechas                  Estado
+---------------------------------------------------------------------------
+1000   María Rivera Soto      201   2026-11-30 a 2026-12-04 Finalizada
+1001   Carlos A. Vega         301   2026-12-01 a 2026-12-09 Confirmada
+1002   Carlos A. Vega         101   2026-12-10 a 2026-12-12 Cancelada
+Total: 3 reservaciones
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 4
+REPORTE DE INGRESOS (estadías finalizadas: 1)
+Estándar: $0.00
+Deluxe:   $812.84
+Suite:    $0.00
+TOTAL:    $812.84
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 5
+OCUPACIÓN ACTUAL: 0 de 9 habitaciones (0.0%)
+
+--- REPORTES ---
+1. Reporte de habitaciones
+2. Reporte de clientes
+3. Reporte de reservaciones
+4. Reporte de ingresos
+5. Ocupación actual
+0. Volver
+Opción: 0
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 8
+¿Guardar los cambios antes de salir? (s/n): s
+✔ Información guardada en datos/
+¡Gracias por usar el sistema! Hasta pronto.

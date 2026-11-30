@@ -1,0 +1,153 @@
+Datos cargados desde datos/
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 2
+
+--- GESTIÓN DE HABITACIONES ---
+1. Registrar habitación
+2. Ver detalles de una habitación
+3. Listar habitaciones
+4. Consultar disponibilidad por fechas
+0. Volver
+Opción: 3
+REPORTE DE HABITACIONES
+Habitación Tipo       Estado      Precio
+---------------------------------------------
+101        Estándar   Disponible  $85.00
+102        Estándar   Disponible  $85.00
+103        Estándar   Disponible  $85.00
+201        Deluxe     Disponible  $140.00
+202        Deluxe     Disponible  $140.00
+203        Deluxe     Disponible  $140.00
+301        Suite      Disponible  $250.00
+302        Suite      Disponible  $250.00
+Total: 8 habitaciones
+
+--- GESTIÓN DE HABITACIONES ---
+1. Registrar habitación
+2. Ver detalles de una habitación
+3. Listar habitaciones
+4. Consultar disponibilidad por fechas
+0. Volver
+Opción: 2
+Número de habitación: 301
+Habitación #301 - Suite
+  Precio por noche: $250.00
+  Estado: Disponible
+  Capacidad: 6 persona(s)
+  Incluye: Sala, Cocina, Balcón
+  Promoción: 10% de descuento desde 7 noches.
+  Categoría: la más exclusiva del hotel.
+
+--- GESTIÓN DE HABITACIONES ---
+1. Registrar habitación
+2. Ver detalles de una habitación
+3. Listar habitaciones
+4. Consultar disponibilidad por fechas
+0. Volver
+Opción: 2
+Número de habitación: 201
+Habitación #201 - Deluxe
+  Precio por noche: $140.00
+  Estado: Disponible
+  Capacidad: 4 persona(s)
+  Incluye: Dos camas, Balcón, Aire acondicionado
+  Promoción: 5% de descuento desde 5 noches.
+
+--- GESTIÓN DE HABITACIONES ---
+1. Registrar habitación
+2. Ver detalles de una habitación
+3. Listar habitaciones
+4. Consultar disponibilidad por fechas
+0. Volver
+Opción: 2
+Número de habitación: 101
+Habitación #101 - Estándar
+  Precio por noche: $85.00
+  Estado: Disponible
+  Capacidad: 2 persona(s)
+  Incluye: Una cama, Aire acondicionado
+
+--- GESTIÓN DE HABITACIONES ---
+1. Registrar habitación
+2. Ver detalles de una habitación
+3. Listar habitaciones
+4. Consultar disponibilidad por fechas
+0. Volver
+Opción: 1
+Tipo (estandar / deluxe / suite): suite
+Número de habitación: 303
+Precio por noche (0 = precio base del tipo): 0
+✔ Habitación registrada: Hab. 303  Suite     Disponible $  250.00
+
+--- GESTIÓN DE HABITACIONES ---
+1. Registrar habitación
+2. Ver detalles de una habitación
+3. Listar habitaciones
+4. Consultar disponibilidad por fechas
+0. Volver
+Opción: 1
+Tipo (estandar / deluxe / suite): deluxe
+Número de habitación: 201
+Precio por noche (0 = precio base del tipo): 150
+✘ Ya existe la habitación 201.
+
+--- GESTIÓN DE HABITACIONES ---
+1. Registrar habitación
+2. Ver detalles de una habitación
+3. Listar habitaciones
+4. Consultar disponibilidad por fechas
+0. Volver
+Opción: 1
+Tipo (estandar / deluxe / suite): presidencial
+Número de habitación: 900
+Precio por noche (0 = precio base del tipo): 0
+✘ Tipo de habitación desconocido: presidencial
+
+--- GESTIÓN DE HABITACIONES ---
+1. Registrar habitación
+2. Ver detalles de una habitación
+3. Listar habitaciones
+4. Consultar disponibilidad por fechas
+0. Volver
+Opción: 2
+Número de habitación: 999
+✘ No existe la habitación 999.
+
+--- GESTIÓN DE HABITACIONES ---
+1. Registrar habitación
+2. Ver detalles de una habitación
+3. Listar habitaciones
+4. Consultar disponibilidad por fechas
+0. Volver
+Opción: 0
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 8
+¿Guardar los cambios antes de salir? (s/n): s
+✔ Información guardada en datos/
+¡Gracias por usar el sistema! Hasta pronto.

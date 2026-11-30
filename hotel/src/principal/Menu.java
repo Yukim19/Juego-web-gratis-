@@ -33,10 +33,20 @@ public class Menu {
 
     private final Hotel hotel;
     private final Scanner in;
+    private final boolean eco;
 
     public Menu(Hotel hotel, Scanner in) {
+        this(hotel, in, false);
+    }
+
+    /**
+     * @param eco si es true, cada línea leída se imprime en pantalla (útil cuando la
+     *            entrada viene de un archivo o de pruebas y no se ve lo que se "escribe")
+     */
+    public Menu(Hotel hotel, Scanner in, boolean eco) {
         this.hotel = hotel;
         this.in = in;
+        this.eco = eco;
     }
 
     /** Ciclo principal del programa. */
@@ -475,7 +485,11 @@ public class Menu {
 
     private String leerTexto(String mensaje) {
         System.out.print(mensaje);
-        return in.nextLine().trim();
+        String texto = in.nextLine().trim();
+        if (eco) {
+            System.out.println(texto);
+        }
+        return texto;
     }
 
     /** Pide un entero y repite hasta que el usuario escriba uno válido. */

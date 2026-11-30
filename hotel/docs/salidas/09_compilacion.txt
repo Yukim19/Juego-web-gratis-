@@ -1,0 +1,7 @@
+$ ./compilar.sh
+Compilado: hotel.jar
+
+$ ls
+hotel.jar
+
+$ java -jar hotel.jar --eco   # (entradas: 8, n)

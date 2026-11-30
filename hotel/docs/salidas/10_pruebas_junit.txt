@@ -1,0 +1,97 @@
+$ ./probar.sh
+╷
+├─ JUnit Jupiter ✔
+│  ├─ ClienteTest ✔
+│  │  ├─ setNombreRecortaEspacios() ✔
+│  │  ├─ telefonoConLetrasEsInvalido() ✔
+│  │  ├─ idNegativoEsInvalido() ✔
+│  │  ├─ nombreVacioEsInvalido() ✔
+│  │  ├─ Constructor vacío deja valores por defecto ✔
+│  │  ├─ correoSinArrobaEsInvalido() ✔
+│  │  ├─ nombreConNumerosEsInvalido() ✔
+│  │  ├─ Constructor completo guarda todos los datos ✔
+│  │  ├─ telefonoCortoEsInvalido() ✔
+│  │  └─ Constructor (id, nombre) deja teléfono y correo sin registrar ✔
+│  ├─ HotelTest ✔
+│  │  ├─ cancelarLiberaLaHabitacion() ✔
+│  │  ├─ reservaConClienteOHabitacionInexistente() ✔
+│  │  ├─ inventarioPorDefecto() ✔
+│  │  ├─ Flujo completo: reservar -> check-in -> check-out ✔
+│  │  ├─ checkInAntesDeLaFechaRechazado() ✔
+│  │  ├─ modificarCliente() ✔
+│  │  ├─ crearReservacionYConsultarla() ✔
+│  │  ├─ noSePuedeReservarEnElPasado() ✔
+│  │  ├─ Guardar y cargar conserva clientes, habitaciones, reservaciones y contadores ✔
+│  │  ├─ buscarPorNombreIgnoraMayusculas() ✔
+│  │  ├─ checkInConHabitacionTodaviaOcupadaLanzaNoDisponible() ✔
+│  │  ├─ registrarAsignaNumerosConsecutivos() ✔
+│  │  ├─ disponibilidadExcluyeHabitacionesReservadas() ✔
+│  │  ├─ eliminarCliente() ✔
+│  │  ├─ checkOutSinCheckInRechazado() ✔
+│  │  ├─ cancelarInexistenteOYaCancelada() ✔
+│  │  ├─ checkInDobleRechazado() ✔
+│  │  ├─ cargarSinArchivosDevuelveFalse() ✔
+│  │  ├─ modificarConDatoInvalidoNoCambiaNada() ✔
+│  │  ├─ registrarHabitacionNuevaYDuplicada() ✔
+│  │  ├─ El arreglo de clientes crece más allá de su capacidad inicial ✔
+│  │  ├─ mismoDiaDeSalidaPuedeEntrarOtroHuesped() ✔
+│  │  ├─ noSePuedeEliminarClienteConReservacionVigente() ✔
+│  │  ├─ buscarClienteInexistenteLanzaExcepcion() ✔
+│  │  ├─ checkOutNoLiberaHospedadoSiTieneOtraEstadiaActiva() ✔
+│  │  ├─ Reservar dos veces la misma habitación en fechas que chocan lanza HabitacionNoDi... ✔
+│  │  ├─ tipoDesconocidoEsInvalido() ✔
+│  │  ├─ reportesContienenLosDatos() ✔
+│  │  └─ habitacionInexistente() ✔
+│  ├─ HabitacionTest ✔
+│  │  ├─ estadoInicialDisponible() ✔
+│  │  ├─ mostrarDetallesDependeDelTipo() ✔
+│  │  ├─ Polimorfismo: la misma variable ejecuta la versión de cada subclase ✔
+│  │  ├─ validaciones() ✔
+│  │  ├─ Sobrecarga de calcularCostoEstadia y descuento por tipo ✔
+│  │  ├─ caracteristicasSegunRequisitos() ✔
+│  │  ├─ sobrecargaDeConstructoresUsaPrecioBaseOPersonalizado() ✔
+│  │  └─ Facturable: calcularCosto devuelve el precio de una noche ✔
+│  ├─ ArchivoManagerTest ✔
+│  │  ├─ facturaSeGuardaEnTexto() ✔
+│  │  ├─ archivosInexistentesDevuelvenListasVacias() ✔
+│  │  ├─ lineaCorruptaLanzaIOExceptionConNumeroDeLinea() ✔
+│  │  ├─ clientesSeGuardanYSeLeen() ✔
+│  │  ├─ reservacionReconectaConClienteYHabitacion() ✔
+│  │  └─ habitacionesConservanTipoPrecioYEstado() ✔
+│  ├─ SistemaTest ✔
+│  │  ├─ erroresSeMuestranSinRomperElPrograma() ✔
+│  │  ├─ opcionInvalidaYTextoNoNumerico() ✔
+│  │  ├─ finDeEntradaTerminaSinExcepcion() ✔
+│  │  ├─ persistenciaEntreEjecuciones() ✔
+│  │  ├─ registroDeClienteInvalidoMuestraError() ✔
+│  │  ├─ Escenario completo de un huésped, de la reserva a la factura ✔
+│  │  └─ Se muestra el menú principal con las 8 opciones ✔
+│  └─ ReservacionTest ✔
+│     ├─ calculaNoches() ✔
+│     ├─ clienteYHabitacionObligatorios() ✔
+│     ├─ Composición: la reservación contiene cliente y habitación ✔
+│     ├─ Temporada alta (julio) recarga 20% por noche ✔
+│     ├─ Costo en temporada baja: noches x precio + 11.5% de impuesto ✔
+│     ├─ salidaDebeSerPosteriorAEntrada() ✔
+│     ├─ facturaContieneTotal() ✔
+│     ├─ servicioDuplicadoSeIgnora() ✔
+│     ├─ Estadía que cruza de temporada baja a alta ✔
+│     ├─ Suite de 7 noches recibe 10% de descuento y los servicios suman ✔
+│     └─ seSolapaCon: el día de salida queda libre ✔
+├─ JUnit Vintage ✔
+└─ JUnit Platform Suite ✔
+
+Test run finished after 222 ms
+[         9 containers found      ]
+[         0 containers skipped    ]
+[         9 containers started    ]
+[         0 containers aborted    ]
+[         9 containers successful ]
+[         0 containers failed     ]
+[        71 tests found           ]
+[         0 tests skipped         ]
+[        71 tests started         ]
+[         0 tests aborted         ]
+[        71 tests successful      ]
+[         0 tests failed          ]
+

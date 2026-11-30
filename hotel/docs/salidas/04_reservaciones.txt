@@ -1,0 +1,301 @@
+Datos cargados desde datos/
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 3
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 4
+Fecha de entrada (aaaa-mm-dd o d/m/aaaa): 2026-11-30
+Fecha de salida: 2026-12-03
+Habitaciones disponibles del 2026-11-30 al 2026-12-03:
+  Hab. 101  Estándar  Disponible $   85.00
+  Hab. 102  Estándar  Disponible $   85.00
+  Hab. 103  Estándar  Disponible $   85.00
+  Hab. 201  Deluxe    Disponible $  140.00
+  Hab. 202  Deluxe    Disponible $  140.00
+  Hab. 203  Deluxe    Disponible $  140.00
+  Hab. 301  Suite     Disponible $  250.00
+  Hab. 302  Suite     Disponible $  250.00
+  Hab. 303  Suite     Disponible $  250.00
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 1
+Número de cliente: 1
+Fecha de entrada (aaaa-mm-dd o d/m/aaaa): 2026-11-30
+Fecha de salida: 2026-12-04
+Habitaciones disponibles:
+  Hab. 101  Estándar  Disponible $   85.00
+  Hab. 102  Estándar  Disponible $   85.00
+  Hab. 103  Estándar  Disponible $   85.00
+  Hab. 201  Deluxe    Disponible $  140.00
+  Hab. 202  Deluxe    Disponible $  140.00
+  Hab. 203  Deluxe    Disponible $  140.00
+  Hab. 301  Suite     Disponible $  250.00
+  Hab. 302  Suite     Disponible $  250.00
+  Hab. 303  Suite     Disponible $  250.00
+Número de habitación a reservar: 201
+Servicios extra (opcional):
+  1. Desayuno buffet ($15.00)
+  2. Spa y masaje ($60.00)
+  3. Lavandería ($10.00)
+  4. Transporte al aeropuerto ($25.00)
+Números separados por coma (Enter = ninguno): 1,2
+✔ Reservación creada: Reservación #1000 | María Rivera Soto | Hab. 201 (Deluxe) | 2026-11-30 -> 2026-12-04 | Confirmada
+  Costo estimado: $801.69 (incluye impuesto)
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 1
+Número de cliente: 2
+Fecha de entrada (aaaa-mm-dd o d/m/aaaa): 2026-12-02
+Fecha de salida: 2026-12-05
+Habitaciones disponibles:
+  Hab. 101  Estándar  Disponible $   85.00
+  Hab. 102  Estándar  Disponible $   85.00
+  Hab. 103  Estándar  Disponible $   85.00
+  Hab. 202  Deluxe    Disponible $  140.00
+  Hab. 203  Deluxe    Disponible $  140.00
+  Hab. 301  Suite     Disponible $  250.00
+  Hab. 302  Suite     Disponible $  250.00
+  Hab. 303  Suite     Disponible $  250.00
+Número de habitación a reservar: 201
+Servicios extra (opcional):
+  1. Desayuno buffet ($15.00)
+  2. Spa y masaje ($60.00)
+  3. Lavandería ($10.00)
+  4. Transporte al aeropuerto ($25.00)
+Números separados por coma (Enter = ninguno): 
+✘ La habitación 201 ya está reservada entre 2026-12-02 y 2026-12-05.
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 1
+Número de cliente: 2
+Fecha de entrada (aaaa-mm-dd o d/m/aaaa): 2026-12-01
+Fecha de salida: 2026-12-09
+Habitaciones disponibles:
+  Hab. 101  Estándar  Disponible $   85.00
+  Hab. 102  Estándar  Disponible $   85.00
+  Hab. 103  Estándar  Disponible $   85.00
+  Hab. 202  Deluxe    Disponible $  140.00
+  Hab. 203  Deluxe    Disponible $  140.00
+  Hab. 301  Suite     Disponible $  250.00
+  Hab. 302  Suite     Disponible $  250.00
+  Hab. 303  Suite     Disponible $  250.00
+Número de habitación a reservar: 301
+Servicios extra (opcional):
+  1. Desayuno buffet ($15.00)
+  2. Spa y masaje ($60.00)
+  3. Lavandería ($10.00)
+  4. Transporte al aeropuerto ($25.00)
+Números separados por coma (Enter = ninguno): 4
+✔ Reservación creada: Reservación #1001 | Carlos A. Vega | Hab. 301 (Suite) | 2026-12-01 -> 2026-12-09 | Confirmada
+  Costo estimado: $2436.28 (incluye impuesto)
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 1
+Número de cliente: 2
+Fecha de entrada (aaaa-mm-dd o d/m/aaaa): 2026-12-10
+Fecha de salida: 2026-12-12
+Habitaciones disponibles:
+  Hab. 101  Estándar  Disponible $   85.00
+  Hab. 102  Estándar  Disponible $   85.00
+  Hab. 103  Estándar  Disponible $   85.00
+  Hab. 201  Deluxe    Disponible $  140.00
+  Hab. 202  Deluxe    Disponible $  140.00
+  Hab. 203  Deluxe    Disponible $  140.00
+  Hab. 301  Suite     Disponible $  250.00
+  Hab. 302  Suite     Disponible $  250.00
+  Hab. 303  Suite     Disponible $  250.00
+Número de habitación a reservar: 101
+Servicios extra (opcional):
+  1. Desayuno buffet ($15.00)
+  2. Spa y masaje ($60.00)
+  3. Lavandería ($10.00)
+  4. Transporte al aeropuerto ($25.00)
+Números separados por coma (Enter = ninguno): 
+✔ Reservación creada: Reservación #1002 | Carlos A. Vega | Hab. 101 (Estándar) | 2026-12-10 -> 2026-12-12 | Confirmada
+  Costo estimado: $227.46 (incluye impuesto)
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 2
+Número de reservación: 1002
+✔ Reservación cancelada: Reservación #1002 | Carlos A. Vega | Hab. 101 (Estándar) | 2026-12-10 -> 2026-12-12 | Cancelada
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 2
+Número de reservación: 1002
+✘ Solo se pueden cancelar reservaciones confirmadas (estado actual: Cancelada).
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 3
+Número de reservación: 1000
+Reservación #1000 | María Rivera Soto | Hab. 201 (Deluxe) | 2026-11-30 -> 2026-12-04 | Confirmada
+  Cliente: Cliente #1 | María Rivera Soto | Tel: 787-555-1234 | Email: maria@correo.com
+  Noches: 4 | Costo estimado: $801.69
+  Servicios: [Desayuno buffet ($15.00), Spa y masaje ($60.00)]
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 3
+Número de reservación: 1001
+Reservación #1001 | Carlos A. Vega | Hab. 301 (Suite) | 2026-12-01 -> 2026-12-09 | Confirmada
+  Cliente: Cliente #2 | Carlos A. Vega | Tel: 939-555-0199 | Email: carlos@correo.com
+  Noches: 8 | Costo estimado: $2436.28
+  Servicios: [Transporte al aeropuerto ($25.00)]
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 5
+Número de reservación: 1000
+Servicios extra (opcional):
+  1. Desayuno buffet ($15.00)
+  2. Spa y masaje ($60.00)
+  3. Lavandería ($10.00)
+  4. Transporte al aeropuerto ($25.00)
+Números separados por coma (Enter = ninguno): 3
+✔ Nuevo costo estimado: $812.84
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 1
+Número de cliente: 1
+Fecha de entrada (aaaa-mm-dd o d/m/aaaa): 2020-01-01
+Fecha de salida: 2020-01-03
+Habitaciones disponibles:
+  Hab. 101  Estándar  Disponible $   85.00
+  Hab. 102  Estándar  Disponible $   85.00
+  Hab. 103  Estándar  Disponible $   85.00
+  Hab. 201  Deluxe    Disponible $  140.00
+  Hab. 202  Deluxe    Disponible $  140.00
+  Hab. 203  Deluxe    Disponible $  140.00
+  Hab. 301  Suite     Disponible $  250.00
+  Hab. 302  Suite     Disponible $  250.00
+  Hab. 303  Suite     Disponible $  250.00
+Número de habitación a reservar: 101
+Servicios extra (opcional):
+  1. Desayuno buffet ($15.00)
+  2. Spa y masaje ($60.00)
+  3. Lavandería ($10.00)
+  4. Transporte al aeropuerto ($25.00)
+Números separados por coma (Enter = ninguno): 
+✘ La fecha de entrada no puede estar en el pasado.
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 4
+Fecha de entrada (aaaa-mm-dd o d/m/aaaa): 2026-11-30
+Fecha de salida: 2026-12-02
+Habitaciones disponibles del 2026-11-30 al 2026-12-02:
+  Hab. 101  Estándar  Disponible $   85.00
+  Hab. 102  Estándar  Disponible $   85.00
+  Hab. 103  Estándar  Disponible $   85.00
+  Hab. 202  Deluxe    Disponible $  140.00
+  Hab. 203  Deluxe    Disponible $  140.00
+  Hab. 302  Suite     Disponible $  250.00
+  Hab. 303  Suite     Disponible $  250.00
+
+--- RESERVACIONES ---
+1. Crear reservación
+2. Cancelar reservación
+3. Consultar reservación
+4. Mostrar disponibilidad
+5. Agregar servicio extra a una reservación
+0. Volver
+Opción: 0
+
+=================================
+SISTEMA DE RESERVACIONES HOTEL
+=================================
+
+1. Gestionar Clientes
+2. Gestionar Habitaciones
+3. Crear Reservación
+4. Check-in
+5. Check-out
+6. Reportes
+7. Guardar Información
+8. Salir
+
+Seleccione una opción: 8
+¿Guardar los cambios antes de salir? (s/n): s
+✔ Información guardada en datos/
+¡Gracias por usar el sistema! Hasta pronto.
