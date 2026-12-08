@@ -127,8 +127,8 @@ RETO 2 - Pruebas de permisos con cuentas reales
 ======================================================================
 ACTIVIDAD 3 / RETO 3 - Contraseñas con Argon2id
 ======================================================================
-Hash 1: $argon2id$v=19$m=65536,t=3,p=4$2M5I9Ak+Gys4dZQAqVjRig$HAg5lN1DXsrXGIY665iAyX7vahF4z9HnZn98ZlpJqaM
-Hash 2: $argon2id$v=19$m=65536,t=3,p=4$r4DdRWiWI24bwCD8aakKgQ$gDZgzExjakRq9mzJqrdNkyyxw1mRi7SFhHlmz1e3I7A
+Hash 1: $argon2id$v=19$m=65536,t=3,p=4$V3XY7k5IysfbCsdsM83raQ$4Vmq49/qPh62OUg/bhDZjgjqlzq6rZDOY8Pj8q9G00Q
+Hash 2: $argon2id$v=19$m=65536,t=3,p=4$zF8/l67+G8lNl2D5G7WGUA$6jYDDKBggD1ynNUz9zYecpNAgLQyt/e3cBVk79r58H0
 ¿Iguales? -> False (la sal aleatoria hace que cada hash sea distinto)
 Verificar correcta  : True
 Verificar incorrecta: rechazada (VerifyMismatchError)
@@ -137,9 +137,9 @@ Política de contraseña rechazó '123456': Contraseña débil: mínimo 12 carac
 Contenido de la columna password_hash (nunca texto plano):
   username   |                          password_hash                          
 -------------+-----------------------------------------------------------------
- ana.rivera  | $argon2id$v=19$m=65536,t=3,p=4$aPiJtn3aLTbj3kMwT9VOrA$3Uzo6l...
- luis.ortiz  | $argon2id$v=19$m=65536,t=3,p=4$mqH2DBAKeP11g94NscQsrA$rmSRFH...
- maria.colon | $argon2id$v=19$m=65536,t=3,p=4$9JkgK6qCMZEI0RjwzNhkqw$qVikMF...
+ ana.rivera  | $argon2id$v=19$m=65536,t=3,p=4$YoXF07lt5n9PVZAsm/6XGw$GVp3WV...
+ luis.ortiz  | $argon2id$v=19$m=65536,t=3,p=4$J40GZ5ZbWM4FW7weNjsg6A$dqyLnP...
+ maria.colon | $argon2id$v=19$m=65536,t=3,p=4$WPzWL119j6p2/JS5w7rTNw$XJYr9S...
 (3 rows)
 
 
@@ -169,7 +169,7 @@ Prueba de inmutabilidad (como administrador de la BD y como admin_ana):
   admin_ana: UPDATE Auditoria SET resultado='EXITO' WHERE  -> DENEGADO: ERROR:  permission denied for table auditoria
   admin_ana: DELETE FROM Auditoria                         -> DENEGADO: ERROR:  permission denied for table auditoria
   admin_ana: TRUNCATE Auditoria                            -> DENEGADO: ERROR:  permission denied for table auditoria
-  postgres (superusuario) UPDATE -> ERROR:  La tabla Auditoria es de solo-inserción (UPDATE bloqueado)
+  superusuario UPDATE -> ERROR:  La tabla Auditoria es de solo-inserción (UPDATE bloqueado)
 Verificación de cadena de hashes (vacía = sin manipulación):
  id_auditoria | problema 
 --------------+----------
@@ -211,7 +211,7 @@ Entrada: "' OR '1'='1"
 
 Entrada: "x' UNION SELECT username, password_hash FROM Usuarios --"
   VULNERABLE -> SQL: SELECT username, rol FROM Usuarios WHERE username = 'x' UNION SELECT username, password_hash FROM Usuarios --'
-               filas devueltas: 3 [('ana.rivera', '$argon2id$v=19$m=65536,t=3,p=4$aPiJtn3aLTbj3kMwT9VOrA$3Uzo6l98MURXet2B7UOXevic14SDQNEK/0NHdNdhV9I'), ('maria.colon', '$argon2id$v=19$m=65536,t=3,p=4$9JkgK6qCMZEI0RjwzNhkqw$qVikMF14UoCPXwYzxT6Myzq7tHGZXqC6mjKRPCR6a6Q'), ('luis.ortiz', '$argon2id$v=19$m=65536,t=3,p=4$mqH2DBAKeP11g94NscQsrA$rmSRFHFxB4TZkxVQc/InhVWRYmvBJl2ic9u8aDmPjUY')]
+               filas devueltas: 3 [('luis.ortiz', '$argon2id$v=19$m=65536,t=3,p=4$J40GZ5ZbWM4FW7weNjsg6A$dqyLnPVCGELC+bVEYG+FkVw6jlxD+D6HYL9XL0Yl3W4'), ('maria.colon', '$argon2id$v=19$m=65536,t=3,p=4$WPzWL119j6p2/JS5w7rTNw$XJYr9SzdrfTwmLCRHgIIp0jMMOk6oO++CHRDnxrEGyQ'), ('ana.rivera', '$argon2id$v=19$m=65536,t=3,p=4$YoXF07lt5n9PVZAsm/6XGw$GVp3WVI1aBWfmvWjHhWL8lLb9WeifXIPB9AdXrmH24A')]
   SEGURA     -> SQL enviado: SELECT username, rol FROM Usuarios WHERE username = 'x'' UNION SELECT username, password_hash FROM Usuarios --'
                filas devueltas: 0
 
@@ -229,8 +229,8 @@ Defensa en profundidad: aun con inyección, 'consulta_maria' no puede borrar nad
 ======================================================================
 ACTIVIDAD 6 / RETO 6 - Respaldo cifrado y restauración
 ======================================================================
-pg_dump (usuario_respaldo, solo lectura): código 0   tamaño=38147 bytes
-Cifrado AES-256 -> fajardotech.backup.enc (38176 bytes), SHA-256 original: 6bf0b24e8cd221f2eef3d533015ba605...
+pg_dump (usuario_respaldo, solo lectura): código 0   tamaño=38152 bytes
+Cifrado AES-256 -> fajardotech.backup.enc (38176 bytes), SHA-256 original: e6560b9e0e743ea904060477befc630d...
 Prueba de restauración: descifrar -> verificar hash -> pg_restore en BD de prueba
   Integridad del respaldo: SHA-256 coincide ✔
   pg_restore código 0 

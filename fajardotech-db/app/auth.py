@@ -10,8 +10,11 @@ HASH_FALSO = PH.hash("contraseña-inexistente")   # para igualar tiempos si el u
 MAX_INTENTOS, BLOQUEO_MIN = 5, 15
 
 
+HOST, PORT = "/tmp", 5433   # run_lab.py los reemplaza según DB_HOST / DB_PORT
+
+
 def conectar(dbname="fajardotech", user="app_login", password="Lab-App-2026!"):
-    return psycopg2.connect(host="/tmp", port=5433, dbname=dbname, user=user, password=password)
+    return psycopg2.connect(host=HOST, port=PORT, dbname=dbname, user=user, password=password)
 
 
 def politica_contrasena(pw: str):

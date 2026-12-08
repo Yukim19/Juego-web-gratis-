@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Ejecuta TODO el laboratorio FajardoTechDB y guarda la evidencia en evidencia/.
-Requiere PostgreSQL en el socket /tmp puerto 5433 (ver README.md)."""
+Configuración por variables de entorno (ver README.md):
+  DB_HOST (def. /tmp)  DB_PORT (def. 5433)  DB_SUPERUSER (def. postgres)
+  DB_SUPERPASS (contraseña del superusuario)  PG_BIN (carpeta con psql, pg_dump, pg_restore)"""
 import os, subprocess, sys, json, hashlib
 import psycopg2
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "app"))
@@ -8,8 +10,32 @@ import auth
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 EV = os.path.join(ROOT, "evidencia"); os.makedirs(EV, exist_ok=True)
-PG = dict(host="/tmp", port=5433)
-BIN = "/usr/lib/postgresql/16/bin"
+import glob, shutil
+if hasattr(sys.stdout, "reconfigure"):
+    sys.stdout.reconfigure(encoding="utf-8", errors="replace")   # Windows: evita errores con acentos y ✔
+HOST = os.environ.get("DB_HOST", "/tmp")
+PORT = os.environ.get("DB_PORT", "5433")
+SUPER = os.environ.get("DB_SUPERUSER", "postgres")
+SUPERPASS = os.environ.get("DB_SUPERPASS")
+PG = dict(host=HOST, port=int(PORT))
+auth.HOST, auth.PORT = HOST, int(PORT)
+
+def _buscar_bin():
+    if os.environ.get("PG_BIN"): return os.environ["PG_BIN"]
+    ruta = shutil.which("psql")
+    if ruta: return os.path.dirname(ruta)
+    for patron in ("/usr/lib/postgresql/*/bin", "C:/Program Files/PostgreSQL/*/bin", "/opt/homebrew/opt/postgresql@*/bin", "/usr/local/opt/postgresql@*/bin"):
+        c = sorted(glob.glob(patron))
+        if c: return c[-1]
+    sys.exit("No encuentro psql. Define PG_BIN con la carpeta bin de PostgreSQL (ver README).")
+BIN = _buscar_bin()
+EXE = ".exe" if os.name == "nt" else ""
+OPENSSL = shutil.which("openssl") or next(iter(glob.glob("C:/Program Files/Git/usr/bin/openssl.exe")), None)
+if not OPENSSL:
+    sys.exit("No encuentro openssl. En Windows viene con Git (C:/Program Files/Git/usr/bin) o instálalo.")
+ENV_BASE = dict(os.environ, PGCLIENTENCODING="UTF8")
+def run(cmd, **kw):
+    return subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", **kw)
 LOG = []
 
 def out(s=""):
@@ -18,11 +44,12 @@ def out(s=""):
 def titulo(s):
     out("\n" + "=" * 70); out(s); out("=" * 70)
 
-def psql(db, sql=None, file=None, user="postgres", pw=None):
-    cmd = [f"{BIN}/psql", "-h", "/tmp", "-p", "5433", "-U", user, "-d", db, "-X", "-v", "ON_ERROR_STOP=1"]
+def psql(db, sql=None, file=None, user=None, pw=None):
+    user = user or SUPER; pw = pw or (SUPERPASS if user == SUPER else None)
+    cmd = [os.path.join(BIN, "psql" + EXE), "-h", HOST, "-p", PORT, "-U", user, "-d", db, "-X", "-v", "ON_ERROR_STOP=1"]
     cmd += ["-f", file] if file else ["-c", sql]
-    env = dict(os.environ, **({"PGPASSWORD": pw} if pw else {}))
-    r = subprocess.run(cmd, capture_output=True, text=True, env=env)
+    env = dict(ENV_BASE, **({"PGPASSWORD": pw} if pw else {}))
+    r = run(cmd, env=env)
     return r.stdout + r.stderr
 
 def tryexec(user, pw, sql, params=None, commit=False):
@@ -99,7 +126,7 @@ out(f"  Integridad referencial: admin_ana borrar depto 1 (tiene empleados)  -> {
 
 # ---------------------------------------------------------------- Actividad 3 / Reto 3
 titulo("ACTIVIDAD 3 / RETO 3 - Contraseñas con Argon2id")
-out(subprocess.run([sys.executable, f"{ROOT}/app/ejemplo_argon2.py"], capture_output=True, text=True).stdout)
+out(run([sys.executable, f"{ROOT}/app/ejemplo_argon2.py"], env=dict(ENV_BASE, PYTHONIOENCODING="utf-8")).stdout)
 conn = auth.conectar()
 for idemp, user, pw, rol in [(1, "ana.rivera", "Rivera-Segura-2026", "admin"),
                              (2, "luis.ortiz", "Ortiz-Segura-2026", "analista"),
@@ -124,7 +151,7 @@ out("Prueba de inmutabilidad (como administrador de la BD y como admin_ana):")
 for u, p in [("admin_ana", cuentas["admin_ana"])]:
     for sql in ("UPDATE Auditoria SET resultado='EXITO' WHERE resultado='FALLO'", "DELETE FROM Auditoria", "TRUNCATE Auditoria"):
         ok, msg = tryexec(u, p, sql); out(f"  {u}: {sql[:45]:45} -> {'PERMITIDO' if ok else 'DENEGADO: '+msg}")
-out("  postgres (superusuario) UPDATE -> " + psql("fajardotech", "UPDATE Auditoria SET resultado='EXITO' WHERE id_auditoria=13;").strip().splitlines()[0])
+out("  superusuario UPDATE -> " + psql("fajardotech", "UPDATE Auditoria SET resultado='EXITO' WHERE id_auditoria=13;").strip().splitlines()[0])
 out("Verificación de cadena de hashes (vacía = sin manipulación):")
 out(psql("fajardotech", "SELECT * FROM verificar_cadena_auditoria();"))
 out("Simulación de atacante con acceso a disco que desactiva el trigger y altera un registro:")
@@ -147,7 +174,7 @@ def seguro(c, username):
     cur = c.cursor()
     cur.execute("SELECT username, rol FROM Usuarios WHERE username = %s", (username,))
     return cur.query.decode(), cur.fetchall()
-c = psycopg2.connect(dbname="fajardotech", user="postgres", **PG)
+c = psycopg2.connect(dbname="fajardotech", user=SUPER, password=SUPERPASS, **PG)
 entradas = ["ana.rivera", "' OR '1'='1", "x' UNION SELECT username, password_hash FROM Usuarios --", "O'Brien"]
 for e in entradas:
     out(f"\nEntrada: {e!r}")
@@ -170,20 +197,20 @@ ok, msg = tryexec("consulta_maria", cuentas["consulta_maria"], "SELECT 1; DROP T
 titulo("ACTIVIDAD 6 / RETO 6 - Respaldo cifrado y restauración")
 bdir = os.path.join(EV, "respaldos"); os.makedirs(bdir, exist_ok=True)
 bk = f"{bdir}/fajardotech.backup"
-env = dict(os.environ, PGPASSWORD="Lab-Backup-2026!")
-r = subprocess.run([f"{BIN}/pg_dump", "-h", "/tmp", "-p", "5433", "-U", "usuario_respaldo", "-F", "c", "-f", bk, "fajardotech"], capture_output=True, text=True, env=env)
+env = dict(ENV_BASE, PGPASSWORD="Lab-Backup-2026!")
+r = run([os.path.join(BIN, "pg_dump" + EXE), "-h", HOST, "-p", PORT, "-U", "usuario_respaldo", "-F", "c", "-f", bk, "fajardotech"], env=env)
 out(f"pg_dump (usuario_respaldo, solo lectura): código {r.returncode} {r.stderr.strip()}  tamaño={os.path.getsize(bk)} bytes")
 sha = hashlib.sha256(open(bk, "rb").read()).hexdigest()
 open(bk + ".sha256", "w").write(f"{sha}  fajardotech.backup\n")
 clave = os.path.join(bdir, ".clave_lab.txt"); open(clave, "w").write("clave-de-laboratorio-NO-usar-en-produccion\n")
-subprocess.run(["openssl", "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-salt", "-in", bk, "-out", bk + ".enc", "-pass", f"file:{clave}"], check=True)
+subprocess.run([OPENSSL, "enc", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-salt", "-in", bk, "-out", bk + ".enc", "-pass", f"file:{clave}"], check=True)
 os.remove(bk)   # el archivo sin cifrar se elimina; solo queda el cifrado
 out(f"Cifrado AES-256 -> {os.path.basename(bk)}.enc ({os.path.getsize(bk + '.enc')} bytes), SHA-256 original: {sha[:32]}...")
 out("Prueba de restauración: descifrar -> verificar hash -> pg_restore en BD de prueba")
-subprocess.run(["openssl", "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-in", bk + ".enc", "-out", bk, "-pass", f"file:{clave}"], check=True)
+subprocess.run([OPENSSL, "enc", "-d", "-aes-256-cbc", "-pbkdf2", "-iter", "200000", "-in", bk + ".enc", "-out", bk, "-pass", f"file:{clave}"], check=True)
 assert hashlib.sha256(open(bk, "rb").read()).hexdigest() == sha; out("  Integridad del respaldo: SHA-256 coincide ✔")
 psql("postgres", "CREATE DATABASE fajardotech_restore")
-r = subprocess.run([f"{BIN}/pg_restore", "-h", "/tmp", "-p", "5433", "-U", "postgres", "-d", "fajardotech_restore", "--no-owner", bk], capture_output=True, text=True)
+r = run([os.path.join(BIN, "pg_restore" + EXE), "-h", HOST, "-p", PORT, "-U", SUPER, "-d", "fajardotech_restore", "--no-owner", bk], env=dict(ENV_BASE, **({"PGPASSWORD": SUPERPASS} if SUPERPASS else {})))
 out(f"  pg_restore código {r.returncode} {r.stderr.strip()[:200]}")
 os.remove(bk)
 cuenta = "SELECT 'departamentos' t, count(*) FROM Departamentos UNION ALL SELECT 'empleados', count(*) FROM Empleados UNION ALL SELECT 'equipos', count(*) FROM Equipos UNION ALL SELECT 'usuarios', count(*) FROM Usuarios UNION ALL SELECT 'auditoria', count(*) FROM Auditoria"
