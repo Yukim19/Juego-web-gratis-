@@ -1,7 +1,9 @@
 ---
 title: "Práctica: Diseño de Bases de Datos con Ciberseguridad — FajardoTech Solutions"
 subtitle: "COMP2700 – Ciberseguridad · Universidad Interamericana de Puerto Rico, Recinto de Fajardo"
-author: "Juan M. Cardona Montañez"
+author:
+  - "Juan M. Cardona Montañez"
+  - "Dylan Robles Feliciano"
 ---
 
 # 1. Diseño relacional
